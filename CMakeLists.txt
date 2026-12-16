@@ -5,7 +5,10 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # 1. 실행 파일(타겟) 정의
-add_executable(safetycam main.cpp)
+add_executable(safetycam 
+    src/main.cpp
+    src/vis.cpp
+)
 
 # 2. 외부 SDK 경로 설정
 set(OpenCV_DIR "${CMAKE_CURRENT_SOURCE_DIR}/third_party/opencv/build")
@@ -17,6 +20,7 @@ find_package(OpenCV REQUIRED)
 target_include_directories(safetycam PRIVATE
     ${OpenCV_INCLUDE_DIRS}
     "${ORT_ROOT}/include"
+    "${CMAKE_CURRENT_SOURCE_DIR}/include"
 )
 
 # 4. 링크 단계: 임포트 라이브러리(.lib) 연결
